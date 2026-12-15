@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulaciones · Grafos aleatorios 2027</title>
+<meta name="claude:search" content="Simulaciones interactivas de una materia sobre grafos aleatorios: la componente gigante de Erdős–Rényi con su curva teórica, y un grafo de Erdős–Rényi que se construye con un layout de fuerzas y luego osciladores de Kuramoto (luciérnagas) que se sincronizan, con el círculo de las fases. Diseño académico sobrio, fondo claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Grafos aleatorios y redes complejas <span>· 2027</span></a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="clases.html">Clases</a>
+    <a href="practicas.html">Prácticas</a>
+    <a class="on" href="simulaciones.html">Simulaciones</a>
+    <a href="galeria.html">Galería</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</div></header>
+
+<div class="band"><div class="wrap">
+  <h1>Simulaciones</h1>
+</div></div>
+
+<main class="wrap">
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
+.ctl label{display:block;font-weight:700;margin:18px 0 4px}
+.ctl output{font-weight:400;color:var(--mute);margin-left:6px}
+.ctl input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.stats b{display:block;font-size:26px;font-weight:600;line-height:1.1}
+.stats span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+#plot{width:100%;height:320px;display:block;background:#fff;border:1px solid var(--line)}
+#comps{display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:1px solid var(--ink);margin-top:8px}
+#comps i{flex:1;background:var(--ink);opacity:.5;min-height:1px}
+#comps i:first-child{background:var(--red);opacity:1}
+</style>
+<section>
+  <h2>La componente gigante de Erdős–Rényi</h2>
+  <p>En el grafo <i>G</i>(<i>n</i>, <i>c</i>/<i>n</i>) cada par de vértices se une con probabilidad <i>c</i>/<i>n</i>, de modo que el grado medio es aproximadamente <i>c</i>. Si <i>c</i> &lt; 1 todas las componentes son chicas; si <i>c</i> &gt; 1 aparece una única componente que contiene una fracción positiva ζ(<i>c</i>) de los vértices, donde ζ es la solución positiva de 1 − ζ = e<sup>−<i>c</i>ζ</sup>. Mové los controles y comparalo con la curva.</p>
+  <div class="sim">
+    <div class="ctl">
+      <label for="n">Cantidad de vértices <output id="nv"></output></label>
+      <input id="n" type="range" min="2" max="5" step="0.05" value="3">
+      <label for="c">Grado medio c <output id="cv"></output></label>
+      <input id="c" type="range" min="0" max="4" step="0.02" value="1.5">
+      <div class="row">
+        <button class="btn" id="go" type="button">Nuevo grafo</button>
+        <button class="btn alt" id="sweep" type="button">Barrido en c</button>
+        <button class="btn alt" id="clr" type="button">Borrar puntos</button>
+      </div>
+      <div class="stats">
+        <div><b id="s1">–</b><span>fracción en la mayor componente</span></div>
+        <div><b id="s2">–</b><span>ζ(c) teórico</span></div>
+        <div><b id="s3">–</b><span>tamaño de la segunda</span></div>
+      </div>
+    </div>
+    <div>
+      <svg id="plot" role="img" aria-label="Fracción de vértices en la mayor componente en función de c, con la curva teórica"></svg>
+      <p class="note" style="margin:14px 0 0">Tamaños de las 40 componentes más grandes del último grafo (la mayor, resaltada):</p>
+      <div id="comps"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#ercv{display:block;width:100%;height:440px;background:#fff;border:1px solid var(--line)}
+.erctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:16px 0 6px}
+.erctl label{display:flex;flex-direction:column;font-size:15px;color:var(--mute)}
+.erctl input[type=range]{width:220px;height:40px;accent-color:var(--redt)}
+.erctl select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:3px;background:#fff}
+#ermsg{min-height:1.6em;color:var(--gold);margin:6px 0 0}
+.erst{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.erst b{display:block;font-size:24px;font-weight:600;line-height:1.1}
+.erst span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.btn:disabled{opacity:.45;cursor:default}
+</style>
+<section>
+  <h2>Sincronización en un grafo de Erdős–Rényi</h2>
+  <p>Primero construimos el grafo. Cada par de vértices tiene un número al azar <i>U</i>, uniforme en [0, 1], y los unimos cuando <i>p</i> &gt; <i>U</i>; así, al aumentar <i>p</i>, el mismo grafo se va llenando de aristas. La posición de los vértices no significa nada: se acomodan solos con un layout de fuerzas (se repelen entre sí y cada arista es un resorte), de modo que los grupos conectados se juntan y se ve cómo se van fusionando. En rojo, las aristas de un vértice elegido.</p>
+  <p>Después, en cada vértice ponemos una luciérnaga con una fase al azar, que sigue la regla de Kuramoto: cada una ajusta su fase hacia el promedio de las de sus vecinas, y destella cuando su fase pasa por 0. A la derecha, el círculo de las fases: cada punto es una luciérnaga.</p>
+  <canvas id="ercv" aria-label="Grafo de Erdős–Rényi que se construye y luego osciladores de Kuramoto que se sincronizan"></canvas>
+  <div class="erctl">
+    <label for="ern">Vértices
+      <select id="ern"><option>40</option><option selected>70</option><option>120</option></select>
+    </label>
+    <label for="erp">Probabilidad de conexión p
+      <input id="erp" type="range" min="0" max="0.2" step="0.001" value="0">
+    </label>
+    <button class="btn" id="erbuild" type="button">Construir el grafo</button>
+    <button class="btn" id="ersync" type="button">Sincronizar</button>
+    <button class="btn" id="ernew" type="button">Nuevo grafo</button>
+  </div>
+  <p id="ermsg"></p>
+  <div class="erst">
+    <div><b id="erpv">–</b><span>probabilidad de conexión p</span></div>
+    <div><b id="erg">–</b><span>grupos sin conexión entre sí</span></div>
+    <div><b id="ere">–</b><span>aristas</span></div>
+    <div><b id="erum">–</b><span>umbral de conexión log n / n</span></div>
+    <div><b id="ers">–</b><span>parámetro de orden r (1 = sincronizadas)</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Grafos aleatorios y redes complejas · Departamento de Matemática, FCEN-UBA · 2027</span>
+  <span><a href="https://mate.dm.uba.ar/~pgroisma/">Pablo Groisman</a></span>
+</div></footer>
+<script src="sims.js"></script>
+<script src="sims_er.js"></script>
+</body>
+</html>

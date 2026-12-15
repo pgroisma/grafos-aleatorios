@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafos aleatorios y redes complejas 2027</title>
+<meta name="claude:search" content="Página de una materia universitaria de matemática sobre grafos aleatorios y redes complejas: datos de cursada, pre-inscripción, programa, evaluación y bibliografía, con un pequeño grafo geométrico aleatorio animado. Diseño académico sobrio, fondo claro y tipografía con serifa, como la página de un curso o syllabus.">
+<meta name="description" content="Materia optativa del Departamento de Matemática, FCEN-UBA, 2027. Docente: Pablo Groisman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Grafos aleatorios y redes complejas <span>· 2027</span></a>
+  <nav>
+    <a class="on" href="index.html">Inicio</a>
+    <a href="clases.html">Clases</a>
+    <a href="practicas.html">Prácticas</a>
+    <a href="simulaciones.html">Simulaciones</a>
+    <a href="galeria.html">Galería</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-top:40px;padding-bottom:4px}
+.hero p{margin:6px 0 0}
+.hero .sub{color:var(--mute)}
+.hero figure{margin:26px 0 0}
+.hero canvas{display:block;width:100%;height:260px;border:1px solid var(--line);background:#fff}
+.hero figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<div class="wrap hero">
+  <h1>Grafos aleatorios y redes complejas</h1>
+  <p class="sub">Materia optativa · Departamento de Matemática, FCEN-UBA · Primer cuatrimestre de 2027</p>
+  <p class="sub">Docente: <a href="https://mate.dm.uba.ar/~pgroisma/">Pablo Groisman</a></p>
+  <figure>
+    <canvas id="rgg" aria-label="Grafo geométrico aleatorio; la componente conexa más grande aparece resaltada"></canvas>
+    <figcaption>Un grafo geométrico aleatorio. Resaltada, su componente conexa más grande.</figcaption>
+  </figure>
+</div>
+
+<main class="wrap">
+
+<section id="datos" class="grid">
+  <h2>Datos de la cursada</h2>
+  <dl class="facts">
+    <dt>Docente</dt><dd><a href="https://mate.dm.uba.ar/~pgroisma/">Pablo Groisman</a> · pgroisma@dm.uba.ar · <a href="https://x.com/pgroisma">@pgroisma</a></dd>
+    <dt>Cuatrimestre</dt><dd>Primer cuatrimestre de 2027</dd>
+    <dt>Inicio de clases</dt><dd>Semana del 15 de marzo de 2027 (primera clase: martes 16/3)</dd>
+    <dt>Horario</dt><dd>Martes y jueves de 9 a 12 (tentativo)</dd>
+    <dt>Aula y modalidad</dt><dd>Presencial · <span class="tbd">aula a confirmar</span></dd>
+    <dt>Puntaje</dt><dd><span class="tbd">4 puntos (a confirmar)</span></dd>
+    <dt>Dirigida a</dt><dd>Estudiantes de Licenciatura, Profesorado o Doctorado en Matemática, Datos, Computación, Física y disciplinas afines.</dd>
+    <dt>Requisitos</dt><dd>Un curso de probabilidad. Ayuda haber cursado análisis real, teoría de la medida o probabilidad avanzada, y tener algo de experiencia programando, pero no son imprescindibles</dd>
+  </dl>
+</section>
+
+<section id="preinscripcion" class="grid">
+  <h2>Pre-inscripción</h2>
+  <div>
+    <p>Si te interesa cursar, completá el formulario de pre-inscripción y sumate al grupo de la materia: por ahí van los avisos y la comunicación de la materia.</p>
+    <ul>
+      <li><a href="https://forms.gle/6qMUQw1Lw5CJHsVi6">Formulario de pre-inscripción</a></li>
+      <li><a href="https://chat.whatsapp.com/ENHbjgDJPHP9zB3HGMrmNh">Grupo de WhatsApp de la materia</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intro" class="grid">
+  <h2>Intro</h2>
+  <div>
+    <p>La teoría de grafos aleatorios comenzó a finales de la década de 1950 con una serie de artículos de Erdős y Rényi. Sin embargo, la introducción a finales del siglo XX del modelo de <i>small world</i> de Watts y Strogatz (1998) y el modelo de <i>preferential attachment</i> de Barabási y Albert (1999), así como la posibilidad de poner a prueba a estos modelos, provocaron una explosión de investigación, mayormente mediante el uso de simulaciones y argumentos heurísticos no rigurosos desde el punto de vista matemático. Esos métodos permitieron avanzar enormemente en el conocimiento de los modelos pero algunas veces llevaron a conclusiones erróneas y también a preguntas sin respuesta.</p>
+    <p>Atento a eso, desde inicios de este siglo en la comunidad matemática se ha trabajado en dar demostraciones rigurosas de muchos de los hechos asumidos como válidos por fuera de ella, confirmando varias de las conjeturas. También ha habido casos en que se encontraron contraejemplos, pero tal vez lo más valioso han sido los casos en que las demostraciones rigurosas han servido para responder preguntas que las simulaciones no lograron responder.</p>
+    <p>El objetivo del curso es introducir los principales modelos de grafos aleatorios para redes complejas y los métodos matemáticos para tratarlos. Con ellos daremos demostraciones rigurosas de algunos de los hechos conjeturados.</p>
+  </div>
+</section>
+
+<section id="programa">
+  <h2>Programa <span class="note" style="font-weight:400">(tentativo)</span></h2>
+  <ol class="units">
+    <li><div><h3>Introducción</h3><p>Redes complejas reales y sus propiedades: <i>small world</i>, leyes de potencia, clustering. Por qué modelos aleatorios. Panorama: sincronización, epidemias, percolación.</p></div></li>
+    <li><div><h3>Herramientas probabilísticas</h3><p>Métodos del primer y segundo momento, desigualdades de concentración, esperanza condicional y martingalas, procesos de ramificación, acoplamientos.</p></div></li>
+    <li><div><h3>El grafo de Erdős–Rényi</h3><p>Umbrales y propiedades monótonas. Componente gigante y transición de fase. Conectividad. El grafo aleatorio infinito (grafo de Rado).</p></div></li>
+    <li><div><h3>Grados heterogéneos y <i>small world</i></h3><p>Modelo de configuración, grafos inhomogéneos, <i>preferential attachment</i> (Barabási–Albert). Leyes de potencia, redes libres de escala, distancias típicas, modelo de Watts–Strogatz.</p></div></li>
+    <li><div><h3>Grafos geométricos aleatorios</h3><p>Modelo de Gilbert, umbrales de conexión, percolación continua.</p></div></li>
+    <li><div><h3>Procesos sobre grafos</h3><p>Paseos al azar, percolación, modelos del votante y de contacto (epidemias), sincronización y el modelo de Kuramoto.</p></div></li>
+    <li><div><h3>Temas adicionales</h3><p>Convergencia local de grafos, detección de comunidades y modelo de bloques estocástico, la paradoja de la amistad, coloreo y conjuntos independientes.</p></div></li>
+  </ol>
+</section>
+
+<section id="evaluacion" class="grid">
+  <h2>Evaluación</h2>
+  <div>
+    <p>Entregas periódicas de ejercicios durante la cursada (ver <a href="practicas.html">Prácticas</a>) y un trabajo final.</p>
+  </div>
+</section>
+
+<section id="bibliografia" class="grid">
+  <h2>Bibliografía</h2>
+  <div>
+    <h3 style="margin-top:0">Principal</h3>
+    <ul class="refs">
+      <li><b>R. van der Hofstad.</b> <a href="https://www.win.tue.nl/~rhofstad/NotesRGCN.html"><i>Random Graphs and Complex Networks</i></a>, vol. 1 (2017) y vol. 2 (2024). Cambridge University Press.<small>Versiones en PDF disponibles en la página del autor.</small></li>
+      <li><b>R. Durrett.</b> <i>Random Graph Dynamics.</i> Cambridge University Press, 2007.</li>
+      <li><b>A.-L. Barabási.</b> <a href="http://networksciencebook.com/"><i>Network Science.</i></a> Cambridge University Press, 2016.<small>Libre en línea.</small></li>
+      <li><b>M. Newman.</b> <i>Networks</i>, 2.ª ed. Oxford University Press, 2018.</li>
+      <li><b>G. Grimmett.</b> <a href="https://www.statslab.cam.ac.uk/~grg/books/pgs.html"><i>Probability on Graphs</i></a>, 2.ª ed. Cambridge University Press, 2018.</li>
+    </ul>
+    <h3>Complementaria</h3>
+    <ul class="refs">
+      <li><b>A. Frieze y M. Karoński.</b> <i>Introduction to Random Graphs.</i> Cambridge University Press, 2016.</li>
+      <li><b>R. Lyons e Y. Peres.</b> <i>Probability on Trees and Networks.</i> Cambridge University Press, 2016.</li>
+      <li><b>M. Penrose.</b> <i>Random Geometric Graphs.</i> Oxford University Press, 2003.</li>
+    </ul>
+    <p class="note">Más lecturas, videos y software en <a href="recursos.html">Recursos</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>Grafos aleatorios y redes complejas · Departamento de Matemática, FCEN-UBA · 2027</span>
+  <span><a href="https://mate.dm.uba.ar/~pgroisma/">Pablo Groisman</a></span>
+</div></footer>
+
+<script src="hero.js"></script>
+</body>
+</html>
